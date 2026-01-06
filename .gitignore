@@ -1,0 +1,6 @@
+# build 디렉터리 및 모든 하위 파일/폴더 무시
+build/
+iso/
+
+# 모든 Markdown 파일 무시
+*.md
