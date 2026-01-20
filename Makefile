@@ -1,5 +1,7 @@
+BUILD_MODE ?= DEBUG
+
 ARCH      = i686-elf
-CFLAGS    = -c -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+CFLAGS    = -c -std=gnu99 -ffreestanding -O0 -Wall -Wextra
 LDFLAGS   = -T linker.ld
 ASFLAGS   = -f elf32
 
@@ -42,6 +44,15 @@ ALL_OBJS = $(BOOT_OBJS) $(KERNEL_OBJS)
 # -------------------------
 # Targets
 # -------------------------
+
+ifeq ($(BUILD_MODE), DEBUG)
+	CFLAGS += -g
+	ASFLAGS += -g
+else
+	CFLAGS +=
+	ASFLAGS +=
+endif
+
 all: $(BUILD_DIR) $(BUILD_DIR)/$(KERNEL) iso
 
 $(BUILD_DIR):
@@ -83,6 +94,9 @@ $(GRUB_DIR):
 
 run: all
 	qemu-system-i386 -cdrom $(BUILD_DIR)/$(ISO)
+
+debug-run: all
+	qemu-system-i386 -s -S -kernel $(BUILD_DIR)/$(KERNEL)
 
 clean:
 	rm -rf $(BUILD_DIR) $(ISO_DIR)
